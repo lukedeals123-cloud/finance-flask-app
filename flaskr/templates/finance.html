@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance Lookup</title>
+</head>
+<body>
+
+    <h1>Stock Lookup</h1>
+
+    <form method="POST">
+        <input name="ticker" placeholder="Enter ticker (AAPL)" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if stock %}
+        <h2>{{ stock.name }} ({{ stock.ticker }})</h2>
+        <br>
+        <h3 style="color: blue;">INFO</h3>
+        <p>(A little bit about the company!)</p>
+        <p>Sector: {{ stock.sector }}</p>
+        <p>Industry: {{ stock.industry }}</p>
+        <p>Country: {{ stock.country }}</p>
+        <p>Website: <a href="{{ stock.website }}" target="_blank">{{ stock.website }}</a></p>
+        <br>
+
+        <h3 style="color: blue;">STATS</h3>
+        <p>Price (This is the current price of one share): ${{ stock.price }}</p>
+        <p>Previous Close Price (This is what the share price was last night at close): ${{ stock.previous_close }}</p>
+        <p>Revenue (Percent of Revenue that is profit): {{ stock.profit }}%</p>
+        <p>Revenue Growth (How fast the revenue is increasing over time): {{ stock.earnings }}</p>
+        <p>Dividends(Percent of stock price that is returned as dividends): {{ stock.dividends }}%</p>
+        <br>
+
+        <h3 style="color: red">Recommendation: {{ stock.recommendation }}</h3>
+    {% endif %}
+
+</body>
+</html>
